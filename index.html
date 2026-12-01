@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fc1d6ff378e0714b388c6fef4d9b8a1c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5d80ba078f781525fd31a575d913e959.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -110,8 +110,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="https://www.explorefall.com/fall-foliage-map"> 
-<span class="menu-text"><i class="fa-brands fa-canadian-maple-leaf"></i></span></a>
+    <a class="nav-link" href="https://www.wpc.ncep.noaa.gov/Prob_Precip/"> 
+<span class="menu-text"><i class="fa-solid fa-snowflake"></i></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./map/index.html"> <i class="bi bi-binoculars-fill" role="img" aria-label="eBird">
@@ -141,45 +141,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="column-screen">
-<link rel="stylesheet" href="html/sakura.min.css">
-<script src="html/sakura.min.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    var sakura = new Sakura('.gradient_bg', {
-      maxSize: 35,
-      minSize: 12,
-      fallSpeed: 1.2,
-      lifeTime: 8000,
-      colors: [
-        {
-          gradientColorStart: 'rgba(96, 60, 20, 0.9)',
-          gradientColorEnd: 'rgba(96, 60, 20, 0.7)',
-          gradientColorDegree: 120,
-        },
-        {
-          gradientColorStart: 'rgba(156, 39, 6, 0.9)',
-          gradientColorEnd: 'rgba(156, 39, 6, 0.7)',
-          gradientColorDegree: 120,
-        },
-        {
-          gradientColorStart: 'rgba(212, 91, 18, 0.9)',
-          gradientColorEnd: 'rgba(212, 91, 18, 0.7)',
-          gradientColorDegree: 120,
-        },
-        {
-          gradientColorStart: 'rgba(243, 188, 46, 0.9)',
-          gradientColorEnd: 'rgba(243, 188, 46, 0.7)',
-          gradientColorDegree: 120,
-        },
-        {
-          gradientColorStart: 'rgba(95, 84, 38, 0.9)',
-          gradientColorEnd: 'rgba(95, 84, 38, 0.7)',
-          gradientColorDegree: 120,
-        },
-      ],
-    });
-  });
-</script>
 <style>
   #quarto-content {
     min-height: 0 !important;
@@ -228,22 +189,50 @@ ul.task-list li input[type="checkbox"] {
       <p>I apply these tools to help evaluate and mitigate potential impacts on protected species, creating data-driven workflows that bridge science and management.</p>
     </div>
 
-    <!-- Right Column Card -->
-    <div class="about-card">
-      <div class="card-header">
-        <span class="card-badge">Currently</span>
+    <!-- Right Column Cards -->
+    <div class="about-cards">
+      
+      <!-- Current Position -->
+      <!-- <div class="about-card"> -->
+      <!--   <div class="card-header"> -->
+      <!--     <span class="card-badge">Currently</span> -->
+      <!--   </div> -->
+      <!--   <div class="focus-item"> -->
+      <!--     <h4>Your New Title</h4> -->
+      <!--     <p>Organization &middot; Team or Location</p> -->
+      <!--   </div> -->
+      <!-- </div> -->
+    
+      <!-- Former Position -->
+      <div class="about-card">
+        <div class="card-header">
+          <!-- <span class="card-badge formerly">Formerly</span> -->
+          <span class="card-badge">Currently</span>
+        </div>
+        <div class="focus-item">
+          <h4>Marine Resource Management Specialist</h4>
+          <p>NOAA Fisheries · Northeast Fisheries Science Center</p>
+        </div>
+        <div class="card-footer">
+          <a href="./projects/index.html" class="card-link">Explore Projects →</a>
+        </div>
       </div>
-      <div class="focus-item">
-        <h4>Marine Resource Management Specialist</h4>
-        <p>NOAA Fisheries · Northeast Fisheries Science Center</p>
-      </div>
-      <div class="card-footer">
-        <a href="./projects/index.html" class="card-link">Explore Projects →</a>
-      </div>
+    
     </div>
 
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const heroBg = document.querySelector('.gradient_bg');
+    for (let i = 0; i < 200; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snow';
+      heroBg.prepend(flake);
+    }
+  });
+</script>
 </div>
 
 
