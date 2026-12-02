@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9b00ef4344c99d6ccdbb0ae5bec138ca.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4a63fac2abaa0152ccc8038b9ab455a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -220,77 +220,6 @@ window.Quarto = {
 
 
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  // Wait a brief moment to ensure Quarto's native sidebar hash processing finishes
-  setTimeout(() => {
-    const categoryLinks = document.querySelectorAll("#quarto-margin-sidebar .category");
-    const blogCards = document.querySelectorAll(".blog-card");
-
-    // Master function to filter cards and update active states
-    function applyFilter(categoryName) {
-      const selectedCat = categoryName.toLowerCase();
-      
-      // Update sidebar active classes
-      categoryLinks.forEach(c => {
-        const catText = c.innerText.replace(/\s*\(\d+\)$/, "").trim().toLowerCase();
-        if (catText === selectedCat) {
-          c.classList.add("active");
-        } else {
-          c.classList.remove("active");
-        }
-      });
-
-      // Show/Hide cards
-      blogCards.forEach(card => {
-        const cardCats = (card.getAttribute("data-categories") || "").toLowerCase();
-        if (selectedCat === "all" || cardCats.includes(selectedCat)) {
-          card.style.display = "flex";
-        } else {
-          card.style.display = "none";
-        }
-      });
-    }
-
-    // 1. INITIAL PAGE LOAD: Check URL Hash to see if we navigated from a pill
-    let initialCat = "all";
-    if (window.location.hash.startsWith("#category=")) {
-        // Decode the URL (e.g., handles spaces in "ArcGIS Online")
-        initialCat = decodeURIComponent(window.location.hash.replace("#category=", "")).toLowerCase();
-    } else {
-        // Fallback: check if Quarto applied the active class natively
-        const activeLink = document.querySelector("#quarto-margin-sidebar .category.active");
-        if (activeLink) {
-            initialCat = activeLink.innerText.replace(/\s*\(\d+\)$/, "").trim().toLowerCase();
-        }
-    }
-    
-    // Apply the filter on load
-    applyFilter(initialCat);
-
-    // 2. CLICK LISTENERS: Replace Quarto's broken native listeners with ours
-    categoryLinks.forEach(link => {
-      const newLink = link.cloneNode(true);
-      link.parentNode.replaceChild(newLink, link);
-
-      newLink.addEventListener("click", function (e) {
-        e.preventDefault();
-        
-        const rawCatName = this.innerText.replace(/\s*\(\d+\)$/, "").trim();
-        
-        // Update the URL hash silently so sharing the link still works
-        window.history.replaceState(
-          null, 
-          null, 
-          rawCatName.toLowerCase() === "all" ? window.location.pathname : `#category=${encodeURIComponent(rawCatName)}`
-        );
-        
-        applyFilter(rawCatName);
-      });
-    });
-  }, 150); // 150ms delay allows Quarto to inject the DOM elements fully
-});
-</script>
 
 
 
@@ -298,13 +227,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
 <div class="blog-listing list">
     
-    <article class="blog-card" data-index="0" data-categories="American Revolution,National Historical Park,National Historic Site">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2026/07/04/america_250/index.html">
-                <img src="../blog/2026/07/04/america_250/img/independence-nhp_independence-hall.jpg" alt="America's 250th" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="0" data-categories="QW1lcmljYW4lMjBSZXZvbHV0aW9uJTJDTmF0aW9uYWwlMjBIaXN0b3JpY2FsJTIwUGFyayUyQ05hdGlvbmFsJTIwSGlzdG9yaWMlMjBTaXRl" data-listing-date-sort="1783123200000" data-listing-file-modified-sort="1796242353483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1400">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2026/07/04/america_250/index.html">
+                  <img src="../blog/2026/07/04/america_250/img/independence-nhp_independence-hall.jpg" alt="America's 250th" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -315,11 +244,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">American Revolution</span>
+                        <span class="category-pill" data-pill-category="American Revolution" onclick="filterByPill(event, this)">American Revolution</span>
                     
-                    <span class="category-pill">National Historical Park</span>
+                        <span class="category-pill" data-pill-category="National Historical Park" onclick="filterByPill(event, this)">National Historical Park</span>
                     
-                    <span class="category-pill">National Historic Site</span>
+                        <span class="category-pill" data-pill-category="National Historic Site" onclick="filterByPill(event, this)">National Historic Site</span>
                     
                 </div>
                 
@@ -335,13 +264,13 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </article>
     
-    <article class="blog-card" data-index="1" data-categories="audiomoth,Massachusetts,soundscape">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2026/06/22/audiomoth/index.html">
-                <img src="../blog/2026/06/22/audiomoth/img/btnw_singing.png" alt="Audio Birding" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="1" data-categories="YXVkaW9tb3RoJTJDTWFzc2FjaHVzZXR0cyUyQ3NvdW5kc2NhcGU=" data-listing-date-sort="1782086400000" data-listing-file-modified-sort="1796242353427" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="951">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2026/06/22/audiomoth/index.html">
+                  <img src="../blog/2026/06/22/audiomoth/img/btnw_singing.png" alt="Audio Birding" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -352,11 +281,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">audiomoth</span>
+                        <span class="category-pill" data-pill-category="audiomoth" onclick="filterByPill(event, this)">audiomoth</span>
                     
-                    <span class="category-pill">Massachusetts</span>
+                        <span class="category-pill" data-pill-category="Massachusetts" onclick="filterByPill(event, this)">Massachusetts</span>
                     
-                    <span class="category-pill">soundscape</span>
+                        <span class="category-pill" data-pill-category="soundscape" onclick="filterByPill(event, this)">soundscape</span>
                     
                 </div>
                 
@@ -372,13 +301,13 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </article>
     
-    <article class="blog-card" data-index="2" data-categories="wildlife drive,birding,National Wildlife Refuge,protected land,New York">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2025/07/26/montezuma_nwr/index.html">
-                <img src="../blog/2025/07/26/montezuma_nwr/img/Keuka.webp" alt="FLX > QKA" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="2" data-categories="d2lsZGxpZmUlMjBkcml2ZSUyQ2JpcmRpbmclMkNOYXRpb25hbCUyMFdpbGRsaWZlJTIwUmVmdWdlJTJDcHJvdGVjdGVkJTIwbGFuZCUyQ05ldyUyMFlvcms=" data-listing-date-sort="1753488000000" data-listing-file-modified-sort="1796242353396" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="437">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2025/07/26/montezuma_nwr/index.html">
+                  <img src="../blog/2025/07/26/montezuma_nwr/img/Keuka.webp" alt="FLX > QKA" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -389,15 +318,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">wildlife drive</span>
+                        <span class="category-pill" data-pill-category="wildlife drive" onclick="filterByPill(event, this)">wildlife drive</span>
                     
-                    <span class="category-pill">birding</span>
+                        <span class="category-pill" data-pill-category="birding" onclick="filterByPill(event, this)">birding</span>
                     
-                    <span class="category-pill">National Wildlife Refuge</span>
+                        <span class="category-pill" data-pill-category="National Wildlife Refuge" onclick="filterByPill(event, this)">National Wildlife Refuge</span>
                     
-                    <span class="category-pill">protected land</span>
+                        <span class="category-pill" data-pill-category="protected land" onclick="filterByPill(event, this)">protected land</span>
                     
-                    <span class="category-pill">New York</span>
+                        <span class="category-pill" data-pill-category="New York" onclick="filterByPill(event, this)">New York</span>
                     
                 </div>
                 
@@ -413,13 +342,13 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </article>
     
-    <article class="blog-card" data-index="3" data-categories="audiomoth,Massachusetts,soundscape">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2025/06/22/audiomoth/index.html">
-                <img src="../blog/2025/06/22/audiomoth/img/btnw_singing.png" alt="Audio Birding" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="3" data-categories="YXVkaW9tb3RoJTJDTWFzc2FjaHVzZXR0cyUyQ3NvdW5kc2NhcGU=" data-listing-date-sort="1750550400000" data-listing-file-modified-sort="1796242353393" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="966">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2025/06/22/audiomoth/index.html">
+                  <img src="../blog/2025/06/22/audiomoth/img/btnw_singing.png" alt="Audio Birding" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -430,11 +359,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">audiomoth</span>
+                        <span class="category-pill" data-pill-category="audiomoth" onclick="filterByPill(event, this)">audiomoth</span>
                     
-                    <span class="category-pill">Massachusetts</span>
+                        <span class="category-pill" data-pill-category="Massachusetts" onclick="filterByPill(event, this)">Massachusetts</span>
                     
-                    <span class="category-pill">soundscape</span>
+                        <span class="category-pill" data-pill-category="soundscape" onclick="filterByPill(event, this)">soundscape</span>
                     
                 </div>
                 
@@ -450,13 +379,13 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </article>
     
-    <article class="blog-card" data-index="4" data-categories="wildlife drive,National Wildlife Refuge,protected land,Colorado">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2025/06/02/rocky_mtn_arsenal_nwr/index.html">
-                <img src="../blog/2025/06/02/rocky_mtn_arsenal_nwr/img/Elisa_Dahlberg_resized.webp" alt="Rocky Mountain Arsenal NWR" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="4" data-categories="d2lsZGxpZmUlMjBkcml2ZSUyQ05hdGlvbmFsJTIwV2lsZGxpZmUlMjBSZWZ1Z2UlMkNwcm90ZWN0ZWQlMjBsYW5kJTJDQ29sb3JhZG8=" data-listing-date-sort="1748822400000" data-listing-file-modified-sort="1796242353376" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="255">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2025/06/02/rocky_mtn_arsenal_nwr/index.html">
+                  <img src="../blog/2025/06/02/rocky_mtn_arsenal_nwr/img/Elisa_Dahlberg_resized.webp" alt="Rocky Mountain Arsenal NWR" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -467,13 +396,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">wildlife drive</span>
+                        <span class="category-pill" data-pill-category="wildlife drive" onclick="filterByPill(event, this)">wildlife drive</span>
                     
-                    <span class="category-pill">National Wildlife Refuge</span>
+                        <span class="category-pill" data-pill-category="National Wildlife Refuge" onclick="filterByPill(event, this)">National Wildlife Refuge</span>
                     
-                    <span class="category-pill">protected land</span>
+                        <span class="category-pill" data-pill-category="protected land" onclick="filterByPill(event, this)">protected land</span>
                     
-                    <span class="category-pill">Colorado</span>
+                        <span class="category-pill" data-pill-category="Colorado" onclick="filterByPill(event, this)">Colorado</span>
                     
                 </div>
                 
@@ -489,13 +418,13 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </article>
     
-    <article class="blog-card" data-index="5" data-categories="birding,National Wildlife Refuge,protected land,Georgia,soundscape">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2025/05/18/harris_neck_nwr/index.html">
-                <img src="../blog/2025/05/18/harris_neck_nwr/img/woody-pond-sunrise-harris-neck-nwr-ray-silva.png" alt="Harris Neck NWR" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="5" data-categories="YmlyZGluZyUyQ05hdGlvbmFsJTIwV2lsZGxpZmUlMjBSZWZ1Z2UlMkNwcm90ZWN0ZWQlMjBsYW5kJTJDR2VvcmdpYSUyQ3NvdW5kc2NhcGU=" data-listing-date-sort="1747526400000" data-listing-file-modified-sort="1796242353342" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="191">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2025/05/18/harris_neck_nwr/index.html">
+                  <img src="../blog/2025/05/18/harris_neck_nwr/img/woody-pond-sunrise-harris-neck-nwr-ray-silva.png" alt="Harris Neck NWR" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -506,15 +435,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">birding</span>
+                        <span class="category-pill" data-pill-category="birding" onclick="filterByPill(event, this)">birding</span>
                     
-                    <span class="category-pill">National Wildlife Refuge</span>
+                        <span class="category-pill" data-pill-category="National Wildlife Refuge" onclick="filterByPill(event, this)">National Wildlife Refuge</span>
                     
-                    <span class="category-pill">protected land</span>
+                        <span class="category-pill" data-pill-category="protected land" onclick="filterByPill(event, this)">protected land</span>
                     
-                    <span class="category-pill">Georgia</span>
+                        <span class="category-pill" data-pill-category="Georgia" onclick="filterByPill(event, this)">Georgia</span>
                     
-                    <span class="category-pill">soundscape</span>
+                        <span class="category-pill" data-pill-category="soundscape" onclick="filterByPill(event, this)">soundscape</span>
                     
                 </div>
                 
@@ -530,13 +459,13 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </article>
     
-    <article class="blog-card" data-index="6" data-categories="gis,data portal,ArcGIS Online">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2025/05/05/gis_data_hub/index.html">
-                <img src="../blog/2025/05/05/gis_data_hub/img/mdeb_gis_data_hub.png" alt="GIS Data Hub" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="6" data-categories="Z2lzJTJDZGF0YSUyMHBvcnRhbCUyQ0FyY0dJUyUyME9ubGluZQ==" data-listing-date-sort="1746403200000" data-listing-file-modified-sort="1796242353335" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="148">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2025/05/05/gis_data_hub/index.html">
+                  <img src="../blog/2025/05/05/gis_data_hub/img/mdeb_gis_data_hub.png" alt="GIS Data Hub" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -547,11 +476,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">gis</span>
+                        <span class="category-pill" data-pill-category="gis" onclick="filterByPill(event, this)">gis</span>
                     
-                    <span class="category-pill">data portal</span>
+                        <span class="category-pill" data-pill-category="data portal" onclick="filterByPill(event, this)">data portal</span>
                     
-                    <span class="category-pill">ArcGIS Online</span>
+                        <span class="category-pill" data-pill-category="ArcGIS Online" onclick="filterByPill(event, this)">ArcGIS Online</span>
                     
                 </div>
                 
@@ -567,13 +496,13 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </article>
     
-    <article class="blog-card" data-index="7" data-categories="audiomoth,Massachusetts,soundscape">
-        
-        <div class="post-thumbnail">
-            <a href="../blog/2024/06/22/audiomoth/index.html">
-                <img src="../blog/2024/06/22/audiomoth/img/btnw_singing.png" alt="Audio Birding" loading="lazy">
-            </a>
-        </div>
+        <article class="blog-card" data-index="7" data-categories="YXVkaW9tb3RoJTJDTWFzc2FjaHVzZXR0cyUyQ3NvdW5kc2NhcGU=" data-listing-date-sort="1719014400000" data-listing-file-modified-sort="1796242353332" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="469">
+                
+          <div class="post-thumbnail">
+              <a href="../blog/2024/06/22/audiomoth/index.html">
+                  <img src="../blog/2024/06/22/audiomoth/img/btnw_singing.png" alt="Audio Birding" loading="lazy">
+              </a>
+          </div>
         
 
         <div class="post-details">
@@ -584,11 +513,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 
                 <div class="post-categories categories">
                     
-                    <span class="category-pill">audiomoth</span>
+                        <span class="category-pill" data-pill-category="audiomoth" onclick="filterByPill(event, this)">audiomoth</span>
                     
-                    <span class="category-pill">Massachusetts</span>
+                        <span class="category-pill" data-pill-category="Massachusetts" onclick="filterByPill(event, this)">Massachusetts</span>
                     
-                    <span class="category-pill">soundscape</span>
+                        <span class="category-pill" data-pill-category="soundscape" onclick="filterByPill(event, this)">soundscape</span>
                     
                 </div>
                 
@@ -605,6 +534,18 @@ document.addEventListener("DOMContentLoaded", function () {
     </article>
     
 </div>
+<script>
+function filterByPill(event, el) {
+  event.stopPropagation();
+  const encoded = btoa(encodeURIComponent(el.dataset.pillCategory));
+  const sidebarItem = document.querySelector('.category[data-category="' + encoded + '"]');
+  if (sidebarItem) {
+    sidebarItem.click();
+  } else if (window.quartoListingCategory) {
+    window.quartoListingCategory(encoded);
+  }
+}
+</script>
 <div class="listing-no-matching d-none">No matching items</div>
 </div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
